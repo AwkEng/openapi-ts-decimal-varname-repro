@@ -1,0 +1,42 @@
+{
+  "openapi": "3.0.1",
+  "info": { "title": "decimal-varname-repro", "version": "1.0.0" },
+  "paths": {
+    "/echo": {
+      "get": {
+        "operationId": "echo",
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Echo" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Echo": {
+        "type": "object",
+        "properties": {
+          "intEnum":    { "$ref": "#/components/schemas/IntEnumWithDecimalVarnames" },
+          "stringEnum": { "$ref": "#/components/schemas/StringEnumWithDecimalVarnames" }
+        }
+      },
+      "IntEnumWithDecimalVarnames": {
+        "type": "integer",
+        "enum": [1, 2],
+        "x-enum-varnames": ["22.537", "22.567"]
+      },
+      "StringEnumWithDecimalVarnames": {
+        "type": "string",
+        "enum": ["FM", "PS", "B/ILT"],
+        "x-enum-varnames": ["101.147", "90.20", "90.35"]
+      }
+    }
+  }
+}
